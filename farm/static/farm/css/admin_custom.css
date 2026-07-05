@@ -1,0 +1,41 @@
+/* Chorva CRM — admin panel */
+:root {
+    --chorva-green: #2d6a4f;
+    --chorva-green-light: #40916c;
+}
+
+.content-header h1 { font-weight: 600; }
+
+.chorva-stat-card {
+    border-radius: 12px;
+    border: none;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.15s ease;
+}
+.chorva-stat-card:hover { transform: translateY(-2px); }
+.chorva-stat-card .card-body { padding: 1.25rem; }
+.chorva-stat-value { font-size: 1.75rem; font-weight: 700; line-height: 1.2; }
+.chorva-stat-label {
+    font-size: 0.85rem; opacity: 0.85;
+    text-transform: uppercase; letter-spacing: 0.04em;
+}
+
+.chorva-currency { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.chorva-badge-gain {
+    background: #d8f3dc; color: #1b4332;
+    padding: 2px 8px; border-radius: 20px;
+    font-size: 0.85rem; font-weight: 600;
+}
+
+.chorva-thumbnail {
+    width: 48px; height: 48px; object-fit: cover;
+    border-radius: 8px; border: 2px solid #dee2e6;
+}
+
+#content-main .card { border-radius: 10px; }
+
+.navbar-primary { background-color: var(--chorva-green) !important; }
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active {
+    background-color: var(--chorva-green-light) !important;
+}

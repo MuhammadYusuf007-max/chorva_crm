@@ -1,0 +1,56 @@
+{% extends "admin/index.html" %}
+{% load humanize %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white">
+                <h5 class="mb-0"><i class="fas fa-chart-pie me-2 text-primary"></i>Chorva CRM — Moliyaviy ko'rinish</h5>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-3 col-6">
+                        <div class="chorva-stat-card card bg-primary text-white h-100">
+                            <div class="card-body">
+                                <div class="chorva-stat-label">Buqalar</div>
+                                <div class="chorva-stat-value">{{ farm_stats.cattle_count }}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="chorva-stat-card card bg-success text-white h-100">
+                            <div class="card-body">
+                                <div class="chorva-stat-label">Xodimlar</div>
+                                <div class="chorva-stat-value">{{ farm_stats.worker_count }}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="chorva-stat-card card bg-info text-white h-100">
+                            <div class="card-body">
+                                <div class="chorva-stat-label">Jami xarajat</div>
+                                <div class="chorva-stat-value" style="font-size:1.2rem">{{ farm_stats.total_all_costs|floatformat:0|intcomma }}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="chorva-stat-card card bg-warning text-dark h-100">
+                            <div class="card-body">
+                                <div class="chorva-stat-label">Kutilayotgan extra</div>
+                                <div class="chorva-stat-value">{{ farm_stats.pending_extra_count }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-3 d-flex flex-wrap gap-2">
+                    <a href="/" class="btn btn-outline-primary btn-sm"><i class="fas fa-tachometer-alt me-1"></i> Dashboard</a>
+                    <a href="{% url 'admin:farm_cattle_changelist' %}" class="btn btn-outline-success btn-sm"><i class="fas fa-cow me-1"></i> Buqalar</a>
+                    <a href="{% url 'admin:farm_cattle_export_excel' %}" class="btn btn-outline-secondary btn-sm"><i class="fas fa-file-excel me-1"></i> Excel eksport</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{{ block.super }}
+{% endblock %}
